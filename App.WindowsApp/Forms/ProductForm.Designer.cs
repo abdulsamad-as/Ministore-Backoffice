@@ -83,7 +83,7 @@
             btnsave.Margin = new Padding(30);
             btnsave.Name = "btnsave";
             btnsave.Size = new Size(75, 31);
-            btnsave.TabIndex = 0;
+            btnsave.TabIndex = 1;
             btnsave.Text = "Save";
             btnsave.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnsave.UseVisualStyleBackColor = true;
@@ -100,6 +100,7 @@
             btncencel.Text = "Cencel";
             btncencel.TextImageRelation = TextImageRelation.ImageBeforeText;
             btncencel.UseVisualStyleBackColor = true;
+            btncencel.Click += btncencel_Click;
             // 
             // flpProductTop
             // 

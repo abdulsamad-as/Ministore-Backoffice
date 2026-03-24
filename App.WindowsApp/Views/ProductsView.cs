@@ -1,4 +1,7 @@
 ﻿using App.core.Contracts;
+using App.core.Models;
+using App.core.Utilites;
+using App.WindowsApp.Forms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -8,9 +11,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using App.core.Utilites;
-using App.WindowsApp.Forms;
-using App.core.Models;
+using System.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 
 namespace App.WindowsApp.Views
@@ -36,21 +38,36 @@ namespace App.WindowsApp.Views
 
         private void ProductsView_Load(object sender, EventArgs e)
         {
+            //cmbcategory.Items.Clear();
+            //cmbcategory.Items.Add("All");
+
+
+            //cmbcategory.DataSource = Enum.GetValues(typeof(ProductcategoryEnum));
+            //cmbcategory.SelectedIndex = 0;
+
+            //cmbStockstatus.Items.Clear();
+
+            //cmbStockstatus.DataSource = Enum.GetValues(typeof(ProductStatusEnum));
+            //cmbStockstatus.SelectedIndex = 0;
             cmbcategory.Items.Clear();
-            cmbcategory.Items.Add("All");
-            cmbcategory.Items.AddRange(Enum.GetNames(typeof(ProductcategoryEnum)));
+            var categories = new List<object> { "All" };
+            categories.AddRange(Enum.GetValues(typeof(ProductcategoryEnum)).Cast<object>());
+            cmbcategory.DataSource = categories;
             cmbcategory.SelectedIndex = 0;
 
             cmbStockstatus.Items.Clear();
-            cmbStockstatus.Items.Add("All");
-            cmbStockstatus.Items.AddRange(Enum.GetNames(typeof(ProductStatusEnum)));
+            var stockStaus = new List<object> { "All" };
+            stockStaus.AddRange(Enum.GetValues(typeof(ProductStatusEnum)).Cast<object>());
+            cmbStockstatus.DataSource = stockStaus;
             cmbStockstatus.SelectedIndex = 0;
+
+
 
             if (_service == null)
 
                 return;
 
-            _service.GetAll();
+            // _service.GetAll();
             _dgvbindingSource.DataSource = _service.GetAll();
 
 
@@ -58,8 +75,9 @@ namespace App.WindowsApp.Views
 
         private void tsbadd_Click(object sender, EventArgs e)
         {
-            ProductForm  productForm = new ProductForm(ProductFormModeEnum.Add, null);
+            ProductForm productForm = new ProductForm(ProductFormModeEnum.Add, null, _service);
             productForm.ShowDialog();
+            RefreshGrid();
         }
 
         private void tsbEdit_Click(object sender, EventArgs e)
@@ -68,8 +86,9 @@ namespace App.WindowsApp.Views
 
             if (selectedProduct != null)
             {
-                ProductForm productForm = new ProductForm(ProductFormModeEnum.Edit, selectedProduct);
+                ProductForm productForm = new ProductForm(ProductFormModeEnum.Edit, selectedProduct, _service);
                 productForm.ShowDialog();
+                RefreshGrid();
             }
         }
 
@@ -79,9 +98,65 @@ namespace App.WindowsApp.Views
 
             if (selectedProduct != null)
             {
-                ProductForm productForm = new ProductForm(ProductFormModeEnum.View, selectedProduct);
+                ProductForm productForm = new ProductForm(ProductFormModeEnum.View, selectedProduct, _service);
                 productForm.ShowDialog();
             }
+        }
+        //private void RefreshGrid()
+        //{
+        //    string searchText = txtSearch.Text;
+        //    ProductcategoryEnum? category = cmbcategory.SelectedItem != null ?(ProductcategoryEnum) cmbcategory.SelectedItem : null;
+        //    ProductStatusEnum? status = cmbStockstatus.SelectedItem != null ? (ProductStatusEnum)cmbStockstatus.SelectedItem : null;
+
+        //  _dgvbindingSource.DataSource = _service.Search(searchText, category, status);
+
+        //}
+        private void RefreshGrid()
+        {
+
+            //_dgvBindingSource.DataSource = _service.GetAll();
+            string searchText = txtSearch.Text;
+            //ProductCategoryEnum? category = cmbCategory.SelectedItem != null ? (ProductCategoryEnum)cmbCategory.SelectedItem : null;
+            //ProductStatusEnum? status = cmbStockStatus.SelectedItem != null ? (ProductStatusEnum)cmbStockStatus.SelectedItem : null;
+
+            ProductcategoryEnum? selectedCategory = null;
+            if (cmbcategory.SelectedItem != null)
+            {
+                if (cmbcategory.SelectedItem.ToString().Equals("All"))
+                {
+                    selectedCategory = null;
+                }
+                else
+                {
+                    selectedCategory = (ProductcategoryEnum)cmbcategory.SelectedItem;
+                }
+            }
+
+            ProductStatusEnum? selectedStatus = null;
+            if (cmbStockstatus.SelectedItem != null)
+            {
+                if (cmbStockstatus.SelectedItem.ToString().Equals("All"))
+                {
+                    selectedStatus = null;
+                }
+                else
+                {
+                    selectedStatus = (ProductStatusEnum)cmbStockstatus.SelectedItem;
+                }
+            }
+
+
+            _dgvbindingSource.DataSource = _service.Search(searchText, selectedCategory, selectedStatus);
+        }
+
+        private void txtSearch_Click(object sender, EventArgs e)
+        {
+            RefreshGrid();
+        }
+
+        private void cmbcategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RefreshGrid();
         }
     }
 }

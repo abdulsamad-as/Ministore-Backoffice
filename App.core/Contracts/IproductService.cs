@@ -13,8 +13,9 @@ namespace App.core.Contracts
         public bool Delete(Product product);
         public Product GetbyID(string id);
         public List<Product> GetAll();
-        public List<Product> Search(string text,ProductcategoryEnum? category,ProductStatusEnum status);
-
+        //public List<Product> Search(string text,ProductcategoryEnum? category,ProductStatusEnum status);
+        //void Search(string searchText, ProductcategoryEnum? category, ProductStatusEnum? status);
+        public List<Product> Search(string text, ProductcategoryEnum? category, ProductStatusEnum? status);
 
     }
 }

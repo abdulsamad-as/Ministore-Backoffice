@@ -240,6 +240,7 @@
             cmbcategory.Name = "cmbcategory";
             cmbcategory.Size = new Size(317, 25);
             cmbcategory.TabIndex = 3;
+            cmbcategory.SelectedIndexChanged += cmbcategory_SelectedIndexChanged;
             // 
             // cmbStockstatus
             // 
@@ -259,6 +260,7 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(425, 25);
             txtSearch.TabIndex = 5;
+            txtSearch.Click += txtSearch_Click;
             // 
             // pnlgridbox
             // 

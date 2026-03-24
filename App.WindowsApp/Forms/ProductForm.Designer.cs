@@ -73,7 +73,7 @@
             flpProductBottom.Location = new Point(0, 350);
             flpProductBottom.Name = "flpProductBottom";
             flpProductBottom.Size = new Size(800, 100);
-            flpProductBottom.TabIndex = 1;
+            flpProductBottom.TabIndex = 0;
             // 
             // btnsave
             // 
@@ -149,7 +149,7 @@
             lblName.Location = new Point(53, 9);
             lblName.Name = "lblName";
             lblName.Size = new Size(52, 21);
-            lblName.TabIndex = 0;
+            lblName.TabIndex = 6;
             lblName.Text = "Name";
             lblName.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -161,7 +161,7 @@
             lblCategory.Location = new Point(42, 49);
             lblCategory.Name = "lblCategory";
             lblCategory.Size = new Size(73, 21);
-            lblCategory.TabIndex = 1;
+            lblCategory.TabIndex = 7;
             lblCategory.Text = "Category";
             lblCategory.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -173,7 +173,7 @@
             lblPrice.Location = new Point(57, 89);
             lblPrice.Name = "lblPrice";
             lblPrice.Size = new Size(44, 21);
-            lblPrice.TabIndex = 2;
+            lblPrice.TabIndex = 8;
             lblPrice.Text = "Price";
             lblPrice.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -185,7 +185,7 @@
             lblStock.Location = new Point(55, 129);
             lblStock.Name = "lblStock";
             lblStock.Size = new Size(47, 21);
-            lblStock.TabIndex = 3;
+            lblStock.TabIndex = 9;
             lblStock.Text = "Stock";
             lblStock.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -197,7 +197,7 @@
             lblStatus.Location = new Point(53, 169);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(52, 21);
-            lblStatus.TabIndex = 4;
+            lblStatus.TabIndex = 10;
             lblStatus.Text = "Status";
             lblStatus.TextAlign = ContentAlignment.MiddleCenter;
             lblStatus.Click += label5_Click;
@@ -210,7 +210,7 @@
             lblID.Location = new Point(66, 209);
             lblID.Name = "lblID";
             lblID.Size = new Size(25, 21);
-            lblID.TabIndex = 5;
+            lblID.TabIndex = 11;
             lblID.Text = "ID";
             lblID.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -220,7 +220,7 @@
             txtNBox.Location = new Point(161, 3);
             txtNBox.Name = "txtNBox";
             txtNBox.Size = new Size(630, 23);
-            txtNBox.TabIndex = 6;
+            txtNBox.TabIndex = 0;
             // 
             // cmbCategory
             // 
@@ -229,7 +229,7 @@
             cmbCategory.Location = new Point(161, 43);
             cmbCategory.Name = "cmbCategory";
             cmbCategory.Size = new Size(630, 23);
-            cmbCategory.TabIndex = 7;
+            cmbCategory.TabIndex = 1;
             // 
             // Nuprice
             // 
@@ -237,7 +237,7 @@
             Nuprice.Location = new Point(161, 83);
             Nuprice.Name = "Nuprice";
             Nuprice.Size = new Size(630, 23);
-            Nuprice.TabIndex = 8;
+            Nuprice.TabIndex = 2;
             // 
             // cmbStatus
             // 
@@ -246,7 +246,7 @@
             cmbStatus.Location = new Point(161, 163);
             cmbStatus.Name = "cmbStatus";
             cmbStatus.Size = new Size(630, 23);
-            cmbStatus.TabIndex = 9;
+            cmbStatus.TabIndex = 4;
             // 
             // txtIdBOx
             // 
@@ -255,7 +255,7 @@
             txtIdBOx.Name = "txtIdBOx";
             txtIdBOx.ReadOnly = true;
             txtIdBOx.Size = new Size(630, 23);
-            txtIdBOx.TabIndex = 10;
+            txtIdBOx.TabIndex = 5;
             // 
             // NuStock
             // 
@@ -263,7 +263,7 @@
             NuStock.Location = new Point(161, 123);
             NuStock.Name = "NuStock";
             NuStock.Size = new Size(630, 23);
-            NuStock.TabIndex = 11;
+            NuStock.TabIndex = 3;
             // 
             // ProductForm
             // 
